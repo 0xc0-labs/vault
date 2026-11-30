@@ -234,6 +234,7 @@ which run third-party code, never log in with it.
 | `offby1.cc` | `offby1.cc`'s `main`, from `.github`'s `release*` workflows on `main`: its release job, on every push | `ci-offby1-cc`: `ci/shared/github-promoter-app`, and signing with `github-promoter-app`; no `ci/offby1-cc/*`, as its release needs no secret of its own |
 | `artistlabco.com` | `artistlabco.com`'s `main`, from `.github`'s `release*` workflows on `main`: its rc and release jobs | `ci-artistlabco-com`: `ci/shared/github-promoter-app`, and signing with `github-promoter-app`; no `ci/artistlabco-com/*`, as it keeps no CI secret |
 | `matchmark` | `matchmark`'s `main`, from `.github`'s `release*` workflows on `main`: its release job, on every push | `ci-matchmark`: `ci/shared/github-promoter-app`, and signing with `github-promoter-app`; no `ci/matchmark/*`, as its release needs no secret of its own |
+| `cauce` | `cauce`'s `main`, from `.github`'s `release*` workflows on `main`: its release job, on every push | `ci-cauce`: `ci/shared/github-promoter-app`, and signing with `github-promoter-app`; no `ci/cauce/*`, as its release needs no secret of its own |
 
 `ci/shared/github-promoter-app` holds the `0xc0-labs-promoter` App's IDs,
 keys `app_id` (its JWT's issuer) and `installation_id` (its installation on
@@ -263,7 +264,7 @@ roles have nothing on `transit/keys/`.
 | Key | Type | Used by | Policy |
 |---|---|---|---|
 | `github-runner-app` | `rsa-2048` | the CI VMs' JIT step, which signs the runner App's JWT before every job (infrastructure, the `github_runner` role). The App's IDs are plain configuration in `infrastructure` (`ansible/inventory/group_vars/ci.yml`), not in Vault | `github-runner`: sign with it, SHA-256, nothing else |
-| `github-promoter-app` | `rsa-2048` | `artistlabco.com`'s rc and release jobs, and the release jobs of `offby1.cc` and `matchmark`, which sign the `0xc0-labs-promoter` App's JWT to open their promotion PR in `gitops`; later the other application repos | `ci-artistlabco-com`, `ci-matchmark`, `ci-offby1-cc`: sign with it, SHA-256, nothing else |
+| `github-promoter-app` | `rsa-2048` | `artistlabco.com`'s rc and release jobs, and the release jobs of `offby1.cc`, `matchmark` and `cauce`, which sign the `0xc0-labs-promoter` App's JWT to open their promotion PR in `gitops`; later the other application repos | `ci-artistlabco-com`, `ci-cauce`, `ci-matchmark`, `ci-offby1-cc`: sign with it, SHA-256, nothing else |
 | `matchmark-agent-tokens` | `ed25519`, generated in Vault | Matchmark's API (Kubernetes auth role `matchmark-api`: namespace `matchmark`, service account `api`), which signs the agent tokens (EdDSA JWTs) and publishes the key's public half as a JWKS for the gateway | `matchmark-api`: sign with it, read the key, nothing else |
 
 Importing an App's key, logged in as

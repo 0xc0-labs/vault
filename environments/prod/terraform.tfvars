@@ -71,6 +71,15 @@ jwt_roles = {
     }
     policies = ["ci-matchmark"]
   }
+  "cauce" = {
+    claims_type = "glob"
+    bound_claims = {
+      repository       = "0xc0-labs/cauce"
+      ref              = "refs/heads/main"
+      job_workflow_ref = "0xc0-labs/.github/.github/workflows/release*.yml@refs/heads/main"
+    }
+    policies = ["ci-cauce"]
+  }
 }
 
 # One engine per trust boundary (README, Secrets; operator decision,
