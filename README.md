@@ -86,6 +86,28 @@ below), not in a KV engine.
   Strapi's admin live, and removes their versions with them. Nothing else of
   the namespace. A new site's Strapi gets it with the label on its namespace
   in `gitops` and a service account named `cms`.
+- **Cauce's staging Zitadel setup:** the first role that **writes** a secret,
+  `cauce-staging-identity-setup` (namespace `cauce-staging`, service account
+  `identity-setup`, token of five minutes), used by a Job that runs once per
+  deploy. Zitadel generates two machine credentials, `panel_key` and
+  `client_secret`, and the Job stores them at
+  `apps/cauce-staging/identity/credentials` so no person ever sees them. Its
+  policy (`policies/cauce-staging-identity-setup.hcl`) grants `create` and
+  `update` on that one path and nothing else: it cannot read it back, list, or
+  touch any other path. Reading stays with the `apps` role, which already
+  covers `apps/cauce-staging/*`. The database job reads
+  `apps/cauce-staging/identity/database` through `policies/postgres.hcl`.
+
+  The operator writes the other four secrets of this instance (mount `apps`,
+  by [Writing or rotating a secret](#writing-or-rotating-a-secret)):
+
+  | Path | Key | Value |
+  |---|---|---|
+  | `cauce-staging/identity/masterkey` | `masterkey` | generated, exactly 32 characters; Zitadel cannot be restored without it, so keep a second copy outside the cluster |
+  | `cauce-staging/identity/database` | `password` | generated |
+  | `cauce-staging/identity/login-session` | `secret` | generated, 32 characters or more |
+  | `cauce-staging/identity/owner` | `password` | chosen: the break-glass owner's password |
+
 - **Shared secrets: one secret, one path, never a copy.** A credential more
   than one consumer uses lives once, at `<engine>/shared/<name>`
   (`platform/shared/cloudflare`, `ci/shared/rustfs`), and each consumer's
