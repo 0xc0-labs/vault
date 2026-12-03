@@ -234,7 +234,7 @@ which run third-party code, never log in with it.
 | `offby1.cc` | `offby1.cc`'s `main`, from `.github`'s `release*` workflows on `main`: its release job, on every push | `ci-offby1-cc`: `ci/shared/github-promoter-app`, and signing with `github-promoter-app`; no `ci/offby1-cc/*`, as its release needs no secret of its own |
 | `artistlabco.com` | `artistlabco.com`'s `main`, from `.github`'s `release*` workflows on `main`: its rc and release jobs | `ci-artistlabco-com`: `ci/shared/github-promoter-app`, and signing with `github-promoter-app`; no `ci/artistlabco-com/*`, as it keeps no CI secret |
 | `matchmark` | `matchmark`'s `main`, from `.github`'s `release*` workflows on `main`: its release job, on every push | `ci-matchmark`: `ci/shared/github-promoter-app`, and signing with `github-promoter-app`; no `ci/matchmark/*`, as its release needs no secret of its own |
-| `cauce` | `cauce`'s `main`, from `.github`'s `release*` workflows on `main`: its release job, on every push | `ci-cauce`: `ci/shared/github-promoter-app`, and signing with `github-promoter-app`; no `ci/cauce/*`, as its release needs no secret of its own |
+| `cauce` | `cauce`'s `main`, from `.github`'s `release*` workflows on `main`: its rc and release jobs | `ci-cauce`: `ci/shared/github-promoter-app`, and signing with `github-promoter-app`; no `ci/cauce/*`, as its release needs no secret of its own |
 
 `ci/shared/github-promoter-app` holds the `0xc0-labs-promoter` App's IDs,
 keys `app_id` (its JWT's issuer) and `installation_id` (its installation on

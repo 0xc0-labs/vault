@@ -25,3 +25,6 @@ path "apps/data/matchmark/temporal-visibility-database" {
 path "apps/data/cauce/database" {
   capabilities = ["read"]
 }
+path "apps/data/cauce-staging/database" {
+  capabilities = ["read"]
+}
