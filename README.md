@@ -98,7 +98,7 @@ below), not in a KV engine.
   covers `apps/cauce-staging/*`. The database job reads
   `apps/cauce-staging/identity/database` through `policies/postgres.hcl`.
 
-  The operator writes the other four secrets of this instance (mount `apps`,
+  The operator writes the other five secrets of this instance (mount `apps`,
   by [Writing or rotating a secret](#writing-or-rotating-a-secret)):
 
   | Path | Key | Value |
@@ -107,6 +107,7 @@ below), not in a KV engine.
   | `cauce-staging/identity/database` | `password` | generated |
   | `cauce-staging/identity/login-session` | `secret` | generated, 32 characters or more |
   | `cauce-staging/identity/owner` | `password` | chosen: the break-glass owner's password |
+  | `cauce-staging/identity/smtp` | `api_key` | a Resend key with "Sending access" only, restricted to `0xc0.cc`, shown once on Resend's page (the `read -rs` form); Zitadel sends its mail through Resend's SMTP |
 
 - **Shared secrets: one secret, one path, never a copy.** A credential more
   than one consumer uses lives once, at `<engine>/shared/<name>`
