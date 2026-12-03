@@ -28,3 +28,6 @@ path "apps/data/cauce/database" {
 path "apps/data/cauce-staging/database" {
   capabilities = ["read"]
 }
+path "apps/data/cauce-staging/identity/database" {
+  capabilities = ["read"]
+}

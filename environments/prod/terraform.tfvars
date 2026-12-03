@@ -201,6 +201,14 @@ kubernetes_roles = {
     service_accounts = ["cms"]
     policies         = ["cms"]
   }
+  # Cauce's staging Zitadel: the setup Job writes its two credentials with its
+  # own identity, for minutes (README, Secrets).
+  "cauce-staging-identity-setup" = {
+    namespace        = "cauce-staging"
+    service_accounts = ["identity-setup"]
+    policies         = ["cauce-staging-identity-setup"]
+    token_ttl        = 300
+  }
 }
 
 # Machines outside the cluster and CI (README, AppRole; operator decision,
