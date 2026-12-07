@@ -546,6 +546,53 @@ commands), then writes them as above:
 `kubectl` signs in through the same Access application, with the same client
 ID and no secret: nothing for it is stored here.
 
+## vm-dev-01's Vault session
+
+`vm-dev-01` is the hand-made VM where the orchestrator and the repo sessions
+run, outside IaC. A login through Cloudflare Access lives 8 h and renews up to
+24 h, so it would need the operator every day. The token role `vm-dev-01`
+(`modules/token-role`) gives the VM a session that lasts (operator decision,
+2026-12-07):
+
+- A token created from it carries the `admin` policy, and that policy only.
+  It is an orphan, so it outlives the login that created it; renewable, with a
+  24 h period and no max TTL, so it lives as long as it is renewed within a
+  day.
+- It is bound to `127.0.0.1/32`: it works only on a connection that reaches
+  Vault from inside its pod, as `kubectl port-forward` does, never through
+  `vault.int.0xc0.cc`. A copy of the token read from the VM is no use from
+  anywhere else. The token still sits in `~/.vault-token` of the `ops` user,
+  and anyone who reads it on the VM has `admin`: that is the accepted cost.
+- `admin` may `update` `auth/token/create/vm-dev-01` and nothing else under
+  `auth/token/create*`. Any other token it asks for is refused.
+
+The operator does this once, from the VM, after the apply:
+
+```sh
+kubectl -n vault port-forward svc/vault-active 8200:8200 &
+export VAULT_ADDR=http://127.0.0.1:8200
+
+# The OIDC login opens no browser here: from the Mac, ssh -L 8250:localhost:8250
+# vm-dev-01 first, and open the URL the command prints.
+vault login -no-print -method=oidc skip_browser=true
+vault token create -role=vm-dev-01 -field=token | vault login -no-print -
+```
+
+The port-forward and the renewal run as two systemd user services on the VM,
+which the orchestrator sets up: they are not in this repo.
+
+To revoke it, `vault token revoke -self` from the VM, or by its accessor
+(`vault list auth/token/accessors`, then `vault token revoke -accessor <id>`)
+from any admin session.
+
+Vault sees a port-forward's connections as `127.0.0.1`: the kubelet opens
+them inside the pod's network namespace. The listener sets no
+`x_forwarded_for_authorized_addrs`, so the peer address is what binds. The
+orchestrator checks it once, after the apply, with
+`vault token lookup -format=json | jq .data.bound_cidrs` and a renewal through
+the port-forward; if Vault saw another address, the role's `bound_cidrs` in
+`environments/prod/terraform.tfvars` takes it.
+
 ## Secrets no longer read
 
 OpenObserve and its collector left the cluster, and their roles and policies

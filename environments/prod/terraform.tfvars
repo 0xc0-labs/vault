@@ -220,3 +220,13 @@ approle_roles = {
     token_ttl = 60
   }
 }
+
+# A session that lasts for the hand-made VM where the orchestrator runs
+# (README, vm-dev-01's Vault session; operator decision, 2026-12-07).
+token_roles = {
+  "vm-dev-01" = {
+    policies    = ["admin"]
+    period      = 86400
+    bound_cidrs = ["127.0.0.1/32"]
+  }
+}
