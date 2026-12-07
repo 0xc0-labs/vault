@@ -48,6 +48,14 @@ path "sys/policy/*" {
   capabilities = ["read", "list"]
 }
 
+# Token roles live under auth/token, outside the auth methods' role paths.
+path "auth/token/roles" {
+  capabilities = ["list"]
+}
+path "auth/token/roles/*" {
+  capabilities = ["read"]
+}
+
 # This repo's OpenTofu state: the only secret it reads.
 path "ci/data/shared/rustfs" {
   capabilities = ["read"]

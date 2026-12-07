@@ -74,3 +74,9 @@ path "auth/+/role/*" {
 path "auth/+/config" {
   capabilities = ["read"]
 }
+
+# Create a token from the vm-dev-01 role only (README, vm-dev-01's Vault
+# session): nothing broader under auth/token/create*.
+path "auth/token/create/vm-dev-01" {
+  capabilities = ["update"]
+}

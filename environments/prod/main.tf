@@ -60,3 +60,9 @@ module "approle_auth" {
 
   roles = var.approle_roles
 }
+
+module "token_role" {
+  source = "../../modules/token-role"
+
+  roles = var.token_roles
+}
