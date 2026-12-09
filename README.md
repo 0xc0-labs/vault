@@ -593,6 +593,12 @@ orchestrator checks it once, after the apply, with
 the port-forward; if Vault saw another address, the role's `bound_cidrs` in
 `environments/prod/terraform.tfvars` takes it.
 
+The binding holds only while Vault's pods are not meshed (no `linkerd-proxy`
+in `vault-0..2`, checked 2026-12-07). Behind Linkerd's proxy every request,
+Traefik's from `vault.int.0xc0.cc` included, reaches Vault from `127.0.0.1`,
+and the token would work from anywhere on WARP. Rethink the binding before
+meshing Vault (the mesh's parent is 0xc0-labs/workspace#349).
+
 ## Secrets no longer read
 
 OpenObserve and its collector left the cluster, and their roles and policies
