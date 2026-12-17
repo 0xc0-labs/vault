@@ -67,17 +67,18 @@ below), not in a KV engine.
   reads `apps/<app>-staging/*` (`apps/artistlabco-com-staging/*`), never prod's. The
   shared database servers read each environment's `database` by name
   (`policies/postgres.hcl`, `policies/mariadb.hcl`).
-- **Matchmark's sandboxes:** a role of its own, `matchmark-sandboxes`
-  (namespace `matchmark-sandboxes`, service account `vault-secrets`), that
-  reads two paths by name and nothing else
-  (`policies/matchmark-sandboxes.hcl`): `apps/matchmark/claude-subscription`,
-  the Claude subscription's token (key `oauth_token`), and
-  `apps/shared/ghcr-pull`, the org's pull credential, because a sandbox's
-  init container copies the runner from a private image of `ghcr.io/0xc0-labs`;
-  that credential can only read packages. The namespace is **not** labelled
-  `vault.0xc0.cc/apps`, on purpose: it holds no path of its own, and the
-  `apps` role does not admit it. The sandboxes run code a coding agent
-  writes, so they get the narrowest grant there is.
+- **Matchmark's gateway:** the operator stores the OpenAI credential at
+  `apps/matchmark/openai`, field `api_key`
+  ([Writing or rotating a secret](#writing-or-rotating-a-secret)). Vault
+  Secrets Operator reads it through the `apps` role as `vault-secrets` in
+  the `matchmark` namespace. Only the gateway needs the key. Sandboxes
+  send model requests through the gateway.
+- **Matchmark's sandboxes:** the `matchmark-sandboxes` role binds the
+  `vault-secrets` service account in the `matchmark-sandboxes` namespace.
+  Its [policy](policies/matchmark-sandboxes.hcl) reads only
+  `apps/shared/ghcr-pull` so the init container can pull the private runner
+  image. The namespace has no `vault.0xc0.cc/apps` label and cannot use
+  the `apps` role or read provider credentials.
 - **A site's Strapi:** a second role, `cms`, for the namespaces labelled
   `vault.0xc0.cc/cms: "true"` (`artistlabco-com` and
   `artistlabco-com-staging`), service account `cms`, and the templated policy

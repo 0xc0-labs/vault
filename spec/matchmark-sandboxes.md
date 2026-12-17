@@ -2,6 +2,9 @@
 
 Issue: 0xc0-labs/vault#95. Parent: 0xc0-labs/workspace#269.
 
+> Historical spec. See the [current sandbox permissions](../README.md#secrets-the-standard)
+> after 0xc0-labs/vault#141.
+
 ## Spec
 
 The namespace `matchmark-sandboxes`, where Matchmark's task sandboxes run
