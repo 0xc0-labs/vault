@@ -67,6 +67,21 @@ below), not in a KV engine.
   reads `apps/<app>-staging/*` (`apps/artistlabco-com-staging/*`), never prod's. The
   shared database servers read each environment's `database` by name
   (`policies/postgres.hcl`, `policies/mariadb.hcl`).
+- **Matchmark staging.** The `matchmark-staging` namespace uses the existing
+  `apps` role once GitOps labels it `vault.0xc0.cc/apps: "true"`. The role
+  scopes the environment's credentials to `apps/matchmark-staging/*`. The
+  `postgres` policy grants read access only to the staging database path
+  among the three paths below.
+
+  The operator uses [Writing or rotating a secret](#writing-or-rotating-a-secret)
+  to write a new, independent random value for each staging key.
+
+  | Path | Key |
+  |---|---|
+  | `apps/matchmark-staging/database` | `password` |
+  | `apps/matchmark-staging/api` | `service_token` |
+  | `apps/matchmark-staging/work-read` | `token` |
+
 - **Matchmark's sandboxes:** a role of its own, `matchmark-sandboxes`
   (namespace `matchmark-sandboxes`, service account `vault-secrets`), that
   reads two paths by name and nothing else
