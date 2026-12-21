@@ -16,6 +16,9 @@ path "apps/data/plane/database" {
 path "apps/data/matchmark/database" {
   capabilities = ["read"]
 }
+path "apps/data/matchmark-staging/database" {
+  capabilities = ["read"]
+}
 path "apps/data/matchmark/temporal-database" {
   capabilities = ["read"]
 }
