@@ -70,8 +70,9 @@ below), not in a KV engine.
 - **Matchmark staging.** The `matchmark-staging` namespace uses the existing
   `apps` role once GitOps labels it `vault.0xc0.cc/apps: "true"`. The role
   scopes the environment's credentials to `apps/matchmark-staging/*`. The
-  `postgres` policy grants read access only to the staging database path
-  among the three paths below.
+  `postgres` policy grants read access only to the two database paths among
+  the paths below: the database has two logins, its owner and the one the
+  server connects with.
 
   The operator uses [Writing or rotating a secret](#writing-or-rotating-a-secret)
   to write a new, independent random value for each staging key.
@@ -79,6 +80,7 @@ below), not in a KV engine.
   | Path | Key |
   |---|---|
   | `apps/matchmark-staging/database` | `password` |
+  | `apps/matchmark-staging/server-database` | `password` |
   | `apps/matchmark-staging/api` | `service_token` |
   | `apps/matchmark-staging/work-read` | `token` |
 
